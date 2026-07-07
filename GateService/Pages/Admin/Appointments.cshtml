@@ -1,0 +1,85 @@
+@page
+@model GateService.Pages.Admin.AppointmentsModel
+@{
+    ViewData["Title"] = "Управление записями";
+}
+
+@if (Model.UserRole != "Admin")
+{
+    <div class="alert alert-danger">Доступ запрещен</div>
+    return;
+}
+
+<h1 class="mb-4">Записи</h1>
+
+<div class="collapse @(Model.ShowForm ? "show" : "")" id="editForm">
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <h5>@(Model.EditId.HasValue ? "Редактировать" : "Добавить") запись</h5>
+            <form method="post">
+                <input type="hidden" asp-for="EditId" />
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Input.UserId" class="form-label">Пользователь</label>
+                        <select asp-for="Input.UserId" class="form-select" asp-items="Model.UsersList">
+                            <option value="">-- Выберите --</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Input.ServiceId" class="form-label">Услуга</label>
+                        <select asp-for="Input.ServiceId" class="form-select" asp-items="Model.ServicesList">
+                            <option value="">-- Выберите --</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Input.AppointmentDate" class="form-label">Дата</label>
+                        <input asp-for="Input.AppointmentDate" class="form-control" type="date" />
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Input.Status" class="form-label">Статус</label>
+                        <select asp-for="Input.Status" class="form-select">
+                            <option value="Подтверждено">Подтверждено</option>
+                            <option value="Выполнено">Выполнено</option>
+                            <option value="Отменено">Отменено</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Сохранить</button>
+                <a asp-page="/Admin/Appointments" class="btn btn-secondary">Отмена</a>
+            </form>
+        </div>
+    </div>
+</div>
+
+<table class="table table-striped table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Пользователь</th>
+            <th>Услуга</th>
+            <th>Дата</th>
+            <th>Статус</th>
+            <th>Дата создания</th>
+            <th>Действия</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var apt in Model.Appointments)
+        {
+            <tr>
+                <td>@apt.Id</td>
+                <td>@apt.User?.FirstName @apt.User?.Patronymic<br /><small class="text-muted">@apt.User?.Email</small></td>
+                <td>@apt.Service?.Name</td>
+                <td>@apt.AppointmentDate.ToString("dd.MM.yyyy")</td>
+                <td><span class="badge bg-@(apt.Status == "Отменено" ? "danger" : apt.Status == "Выполнено" ? "secondary" : "success")">@apt.Status</span></td>
+                <td>@apt.CreatedAt.ToString("dd.MM.yyyy")</td>
+                <td>
+                    <a asp-page="/Admin/Appointments" asp-route-editId="@apt.Id" class="btn btn-sm btn-warning">Ред.</a>
+                    <a asp-page="/Admin/Appointments" asp-page-handler="Delete" asp-route-id="@apt.Id" class="btn btn-sm btn-danger" onclick="return confirm('Удалить запись?')">Удалить</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

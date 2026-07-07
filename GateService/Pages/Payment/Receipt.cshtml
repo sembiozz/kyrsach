@@ -1,0 +1,159 @@
+@page
+@model GateService.Pages.Payment.ReceiptModel
+@{
+    ViewData["Title"] = "Чек и гарантия";
+}
+
+@if (Model.Payment == null)
+{
+    <div class="alert alert-danger">Платеж не найден</div>
+    return;
+}
+
+<div class="text-center mb-4">
+    <i class="bi bi-check-circle text-success" style="font-size: 5rem;"></i>
+    <h1 class="mt-3">Оплата подтверждена</h1>
+    <p class="lead text-muted">Чек и гарантийный талон сформированы</p>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-md-9">
+
+        <div class="receipt-box shadow-sm mb-4" id="receiptContent">
+            <div class="text-center mb-4">
+                <h3>АвтоВорота.by</h3>
+                <p class="text-muted">Установка автоматических ворот в РБ</p>
+                <hr />
+            </div>
+
+            <div class="row">
+                <div class="col-6">
+                    <p><strong>Номер чека:</strong> @Model.Payment.ReceiptNumber</p>
+                    <p><strong>Дата оплаты:</strong> @Model.Payment.PaymentDate.ToString("dd.MM.yyyy HH:mm")</p>
+                    <p><strong>Телефон:</strong> @Model.Payment.Appointment?.User?.Phone</p>
+                </div>
+                <div class="col-6 text-end">
+                    <p><strong>Клиент:</strong> @Model.Payment.Appointment?.User?.FirstName @Model.Payment.Appointment?.User?.Patronymic</p>
+                    <p><strong>Email:</strong> @Model.Payment.Appointment?.User?.Email</p>
+                </div>
+            </div>
+
+            <hr />
+
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Услуга</th>
+                        <th class="text-end">Стоимость</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>@Model.Payment.Appointment?.Service?.Name</td>
+                        <td class="text-end fw-bold">@Model.Payment.Amount.ToString("F2") BYN</td>
+                    </tr>
+                    <tr>
+                        <td>Дата записи: @Model.Payment.Appointment?.AppointmentDate.ToString("dd.MM.yyyy")</td>
+                        <td></td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr class="table-primary">
+                        <th class="text-end">ИТОГО к оплате:</th>
+                        <th class="text-end">@Model.Payment.Amount.ToString("F2") BYN</th>
+                    </tr>
+                </tfoot>
+            </table>
+
+            <div class="row text-center text-muted small">
+                <div class="col-4">
+                    <p class="mb-0">Сумма прописью:</p>
+                    <strong>@Model.NumberToWords(Model.Payment.Amount) белорусских рублей</strong>
+                </div>
+                <div class="col-4">
+                    <p class="mb-0">Способ оплаты:</p>
+                    <strong>Банковская карта (онлайн)</strong>
+                </div>
+                <div class="col-4">
+                    <p class="mb-0">Статус:</p>
+                    <span class="badge bg-success fs-6">@Model.Payment.Status</span>
+                </div>
+            </div>
+
+            <hr />
+
+            <div class="text-center text-muted">
+                <p><small>Данный чек является подтверждением оплаты услуг.</small></p>
+                <p><small>ООО "АвтоВорота.by", г. Минск, ул. Примерная, 1 | УНП 123456789</small></p>
+            </div>
+        </div>
+
+        <div class="guarantee-box shadow-sm mb-4" id="guaranteeContent">
+            <div class="text-center mb-3">
+                <i class="bi bi-shield-check text-success" style="font-size: 2.5rem;"></i>
+                <h3 class="text-success">ГАРАНТИЙНЫЙ ТАЛОН</h3>
+            </div>
+            <hr />
+            <div class="row">
+                <div class="col-6">
+                    <p><strong>Номер гарантии:</strong> @Model.Payment.ReceiptNumber</p>
+                    <p><strong>Дата выдачи:</strong> @Model.Payment.PaymentDate.ToString("dd.MM.yyyy")</p>
+                </div>
+                <div class="col-6 text-end">
+                    <p><strong>Клиент:</strong> @Model.Payment.Appointment?.User?.FirstName @Model.Payment.Appointment?.User?.Patronymic</p>
+                    <p><strong>Услуга:</strong> @Model.Payment.Appointment?.Service?.Name</p>
+                </div>
+            </div>
+            <hr />
+            <div class="row">
+                <div class="col-12">
+                    <h5 class="text-success">Условия гарантии:</h5>
+                    <ul>
+                        <li>Гарантийный срок составляет <strong>3 года</strong> на установленные ворота</li>
+                        <li>Гарантийный срок на привод и автоматику — <strong>2 года</strong></li>
+                        <li>Бесплатное сервисное обслуживание в течение <strong>1 года</strong></li>
+                        <li>Гарантия действует при соблюдении правил эксплуатации</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="row mt-3">
+                <div class="col-6 text-center">
+                    <p class="mb-0">_____________</p>
+                    <small class="text-muted">Подпись клиента</small>
+                </div>
+                <div class="col-6 text-center">
+                    <p class="mb-0">_____________</p>
+                    <small class="text-muted">Подпись исполнителя</small>
+                </div>
+            </div>
+            <div class="text-center mt-3 text-muted">
+                <small>ООО "АвтоВорота.by" | Тел: +375 29 111-11-11 | Email: info@gates.by</small>
+            </div>
+        </div>
+
+        <div class="text-center mb-5">
+            <h5>Экспорт документов</h5>
+            <div class="btn-group btn-group-lg">
+                <a class="btn btn-primary" asp-page-handler="ExportWord" asp-route-id="@Model.Payment.Id">
+                    <i class="bi bi-file-word"></i> Word (чек + гарантия)
+                </a>
+                <a class="btn btn-success" asp-page-handler="ExportExcel" asp-route-id="@Model.Payment.Id">
+                    <i class="bi bi-file-excel"></i> Excel (чек + гарантия)
+                </a>
+                <button class="btn btn-secondary" onclick="window.print()">
+                    <i class="bi bi-printer"></i> Печать
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function getFullDocument() {
+            var receipt = document.getElementById('receiptContent').outerHTML;
+            var guarantee = document.getElementById('guaranteeContent').outerHTML;
+            return receipt + '<br/><br/>' + guarantee;
+        }
+    </script>
+}

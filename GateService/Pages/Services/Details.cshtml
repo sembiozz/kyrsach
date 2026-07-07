@@ -1,0 +1,44 @@
+@page
+@model GateService.Pages.Services.DetailsModel
+@{
+    ViewData["Title"] = Model.Service?.Name ?? "Услуга";
+}
+
+@if (Model.Service == null)
+{
+    <div class="alert alert-danger">Услуга не найдена</div>
+    return;
+}
+
+<div class="row">
+    <div class="col-md-8">
+        <h1>@Model.Service.Name</h1>
+        <p class="lead text-muted">@Model.Service.Description</p>
+        <div class="mt-4">
+            <h3 class="text-primary">@Model.Service.Price.ToString("F2") BYN</h3>
+            @if (Model.IsAuthenticated)
+            {
+                <a asp-page="/Booking/Index" asp-route-serviceId="@Model.Service.Id" class="btn btn-success btn-lg mt-3">
+                    <i class="bi bi-calendar-check"></i> Записаться
+                </a>
+            }
+            else
+            {
+                <div class="alert alert-info mt-3">
+                    <i class="bi bi-info-circle"></i> Для записи необходимо 
+                    <a asp-page="/Account/Login">войти</a> или 
+                    <a asp-page="/Account/Register">зарегистрироваться</a>
+                </div>
+            }
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card shadow-sm">
+            <div class="card-body text-center">
+                <i class="bi bi-tools" style="font-size: 4rem; color: #0d6efd;"></i>
+                <h5 class="mt-3">@Model.Service.Name</h5>
+                <p class="text-muted">@Model.Service.Price.ToString("F2") BYN</p>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,91 @@
+@page
+@model GateService.Pages.Admin.IndexModel
+@{
+    ViewData["Title"] = "Админ-панель";
+}
+
+@if (Model.UserRole != "Admin")
+{
+    <div class="alert alert-danger">Доступ запрещен</div>
+    return;
+}
+
+<h1 class="mb-4">Админ-панель</h1>
+
+<div class="row">
+    <div class="col-md-3 mb-4">
+        <div class="card bg-primary text-white shadow-sm">
+            <div class="card-body text-center">
+                <i class="bi bi-people" style="font-size: 2rem;"></i>
+                <h3>@Model.UserCount</h3>
+                <p>Пользователей</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-4">
+        <div class="card bg-success text-white shadow-sm">
+            <div class="card-body text-center">
+                <i class="bi bi-calendar-check" style="font-size: 2rem;"></i>
+                <h3>@Model.AppointmentCount</h3>
+                <p>Записей</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-4">
+        <div class="card bg-info text-white shadow-sm">
+            <div class="card-body text-center">
+                <i class="bi bi-tools" style="font-size: 2rem;"></i>
+                <h3>@Model.ServiceCount</h3>
+                <p>Услуг</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-4">
+        <div class="card bg-warning text-white shadow-sm">
+            <div class="card-body text-center">
+                <i class="bi bi-currency-ruble" style="font-size: 2rem;"></i>
+                <h3>@Model.TotalRevenue.ToString("F2")</h3>
+                <p>Выручка (BYN)</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <div class="card shadow-sm">
+            <div class="card-body text-center">
+                <i class="bi bi-people" style="font-size: 3rem; color: #0d6efd;"></i>
+                <h5 class="mt-2">Пользователи</h5>
+                <a asp-page="/Admin/Users" class="btn btn-primary">Управлять</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 mb-4">
+        <div class="card shadow-sm">
+            <div class="card-body text-center">
+                <i class="bi bi-tools" style="font-size: 3rem; color: #0d6efd;"></i>
+                <h5 class="mt-2">Услуги</h5>
+                <a asp-page="/Admin/Services" class="btn btn-primary">Управлять</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 mb-4">
+        <div class="card shadow-sm">
+            <div class="card-body text-center">
+                <i class="bi bi-calendar-check" style="font-size: 3rem; color: #0d6efd;"></i>
+                <h5 class="mt-2">Записи</h5>
+                <a asp-page="/Admin/Appointments" class="btn btn-primary">Управлять</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 mb-4">
+        <div class="card shadow-sm">
+            <div class="card-body text-center">
+                <i class="bi bi-currency-ruble" style="font-size: 3rem; color: #0d6efd;"></i>
+                <h5 class="mt-2">Платежи</h5>
+                <a asp-page="/Admin/Payments" class="btn btn-primary">Управлять</a>
+            </div>
+        </div>
+    </div>
+</div>

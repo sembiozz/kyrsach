@@ -1,0 +1,95 @@
+html { font-size: 14px; }
+@media (min-width: 768px) { html { font-size: 16px; } }
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.footer {
+    margin-top: auto;
+}
+
+.hero-section {
+    background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%);
+    color: white;
+    padding: 80px 0;
+    border-radius: 0 0 20px 20px;
+}
+
+.service-card {
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+}
+.service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.feature-icon {
+    font-size: 2.5rem;
+    color: #0d6efd;
+}
+
+.calendar-day {
+    width: 40px;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.calendar-day:hover { background: #e9ecef; }
+.calendar-day.booked { background: #dc3545; color: white; cursor: not-allowed; }
+.calendar-day.selected { background: #0d6efd; color: white; }
+
+.receipt-box {
+    background: #fff;
+    border: 2px dashed #0d6efd;
+    padding: 30px;
+    border-radius: 10px;
+}
+
+.guarantee-box {
+    border: 2px solid #198754;
+    padding: 20px;
+    border-radius: 10px;
+    background: #f0fff4;
+}
+
+.auth-card {
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.auth-card .card-header {
+    background: linear-gradient(135deg, #0d6efd, #0a58ca);
+    color: white;
+    padding: 25px;
+    text-align: center;
+    border-bottom: none;
+}
+
+.form-floating-custom:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+}
+
+.btn-auth {
+    padding: 12px;
+    font-weight: 600;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #0d6efd, #0a58ca);
+    border: none;
+    transition: all 0.3s;
+}
+.btn-auth:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(13, 110, 253, 0.3);
+}

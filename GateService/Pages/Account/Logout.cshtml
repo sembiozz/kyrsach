@@ -1,0 +1,6 @@
+@page
+@{
+    HttpContext.Session.Clear();
+    TempData["Success"] = "Вы вышли из системы";
+    Response.Redirect("/Index");
+}

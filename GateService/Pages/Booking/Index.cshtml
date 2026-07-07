@@ -1,0 +1,153 @@
+@page
+@model GateService.Pages.Booking.IndexModel
+@{
+    ViewData["Title"] = "Запись на услугу";
+}
+
+<h1 class="mb-4">Запись на услугу</h1>
+
+@if (!Model.IsAuthenticated)
+{
+    <div class="alert alert-warning">
+        <h4><i class="bi bi-exclamation-triangle"></i> Требуется авторизация</h4>
+        <p>Для записи на услугу необходимо <a asp-page="/Account/Login">войти</a> или <a asp-page="/Account/Register">зарегистрироваться</a>.</p>
+    </div>
+    return;
+}
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+                <h4>Выберите услугу</h4>
+                <form method="post" id="bookingForm">
+                    <div class="mb-3">
+                        <label asp-for="Input.ServiceId" class="form-label">Услуга</label>
+                        <select asp-for="Input.ServiceId" class="form-select" asp-items="Model.ServicesList" onchange="this.form.submit()">
+                            <option value="">-- Выберите услугу --</option>
+                        </select>
+                        <span asp-validation-for="Input.ServiceId" class="text-danger"></span>
+                    </div>
+
+                    @if (Model.SelectedService != null)
+                    {
+                        <div class="alert alert-info">
+                            <strong>@Model.SelectedService.Name</strong> - @Model.SelectedService.Price.ToString("F2") BYN
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Выберите дату</label>
+                            <input type="date" asp-for="Input.AppointmentDate" class="form-control"
+                                   min="@DateTime.Now.ToString("yyyy-MM-dd")"
+                                   max="@DateTime.Now.AddMonths(1).ToString("yyyy-MM-dd")" />
+                            <span asp-validation-for="Input.AppointmentDate" class="text-danger"></span>
+                        </div>
+
+                        @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+                        {
+                            <div class="alert alert-danger">@Model.ErrorMessage</div>
+                        }
+
+                        <button type="submit" class="btn btn-success btn-lg w-100">
+                            <i class="bi bi-check-circle"></i> Записаться
+                        </button>
+                    }
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+                <h4>Занятые даты</h4>
+                <div class="mb-3">
+                    <input type="month" id="monthPicker" class="form-control" 
+                           value="@DateTime.Now.ToString("yyyy-MM")" 
+                           onchange="loadBookedDates(this.value)" />
+                </div>
+                <div id="calendar">
+                    <div class="text-center text-muted">Выберите услугу и месяц для отображения календаря</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        function loadBookedDates(month, serviceId) {
+            if (!serviceId) return;
+            $.get('/Booking/Index?handler=BookedDates', { month: month, serviceId: serviceId }, function(data) {
+                renderCalendar(month, data);
+            });
+        }
+
+        function renderCalendar(month, bookedDates) {
+            var [year, mon] = month.split('-').map(Number);
+            var firstDay = new Date(year, mon - 1, 1);
+            var lastDay = new Date(year, mon, 0);
+            var today = new Date();
+            today.setHours(0,0,0,0);
+
+            var html = '<table class="table table-bordered text-center"><thead><tr>';
+            ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].forEach(function(d) {
+                html += '<th>' + d + '</th>';
+            });
+            html += '</tr></thead><tbody><tr>';
+
+            var startOffset = (firstDay.getDay() + 6) % 7;
+            for (var i = 0; i < startOffset; i++) {
+                html += '<td></td>';
+            }
+
+            for (var d = 1; d <= lastDay.getDate(); d++) {
+                var cellDate = new Date(year, mon - 1, d);
+                var dateStr = year + '-' + String(mon).padStart(2,'0') + '-' + String(d).padStart(2,'0');
+                var isBooked = bookedDates.indexOf(dateStr) >= 0;
+                var isPast = cellDate < today;
+
+                var cls = 'calendar-day';
+                if (isBooked || isPast) cls += ' booked';
+
+                html += '<td>';
+                html += '<div class="' + cls + '" data-date="' + dateStr + '"';
+                if (!isBooked && !isPast) {
+                    html += ' onclick="selectDate(\'' + dateStr + '\')"';
+                }
+                html += '>' + d + '</div>';
+                html += '</td>';
+
+                if ((startOffset + d) % 7 === 0 && d < lastDay.getDate()) {
+                    html += '</tr><tr>';
+                }
+            }
+
+            html += '</tr></tbody></table>';
+            $('#calendar').html(html);
+        }
+
+        function selectDate(date) {
+            $('#Input_AppointmentDate').val(date);
+            $('.calendar-day.selected').removeClass('selected');
+            $('.calendar-day[data-date="' + date + '"]').addClass('selected');
+        }
+
+        $(function() {
+            $('select[name="Input.ServiceId"]').change(function() {
+                var serviceId = $(this).val();
+                if (serviceId) {
+                    loadBookedDates($('#monthPicker').val(), serviceId);
+                }
+            });
+
+            $('#monthPicker').change(function() {
+                var serviceId = $('select[name="Input.ServiceId"]').val();
+                if (serviceId) {
+                    loadBookedDates($(this).val(), serviceId);
+                }
+            });
+        });
+    </script>
+}

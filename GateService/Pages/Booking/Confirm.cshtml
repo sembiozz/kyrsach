@@ -1,0 +1,39 @@
+@page
+@model GateService.Pages.Booking.ConfirmModel
+@{
+    ViewData["Title"] = "Запись подтверждена";
+}
+
+<div class="text-center">
+    <i class="bi bi-check-circle text-success" style="font-size: 5rem;"></i>
+    <h1 class="mt-3">Запись подтверждена!</h1>
+    <p class="lead">Ваша заявка на услугу принята.</p>
+
+    @if (Model.Appointment != null)
+    {
+        <div class="card shadow-sm mx-auto mt-4" style="max-width: 500px;">
+            <div class="card-body">
+                <h5>Детали записи</h5>
+                <table class="table table-borderless">
+                    <tr>
+                        <td class="text-muted">Услуга:</td>
+                        <td class="fw-bold">@Model.Appointment.Service?.Name</td>
+                    </tr>
+                    <tr>
+                        <td class="text-muted">Дата:</td>
+                        <td class="fw-bold">@Model.Appointment.AppointmentDate.ToString("dd.MM.yyyy")</td>
+                    </tr>
+                    <tr>
+                        <td class="text-muted">Статус:</td>
+                        <td><span class="badge bg-success">@Model.Appointment.Status</span></td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    }
+
+    <div class="mt-4">
+        <a asp-page="/Services/Index" class="btn btn-primary">К услугам</a>
+        <a asp-page="/Payment/Index" class="btn btn-success">Перейти к оплате</a>
+    </div>
+</div>

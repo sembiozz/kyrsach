@@ -1,0 +1,71 @@
+Используются параметры запуска из E:\ЗКИ\kyrsach\GateService\Properties\launchSettings.json...
+Сборка…
+E:\ЗКИ\kyrsach\GateService\GateService.csproj : warning NU1903: У пакета "SQLitePCLRaw.lib.e_sqlite3" 2.1.11 есть известная уязвимость https://github.com/advisories/GHSA-2m69-gcr7-jv3q (уровень серьезности: высокий уровень)
+E:\ЗКИ\kyrsach\GateService\GateService.csproj : warning NU1903: У пакета "SQLitePCLRaw.lib.e_sqlite3" 2.1.11 есть известная уязвимость https://github.com/advisories/GHSA-2m69-gcr7-jv3q (уровень серьезности: высокий уровень)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (14ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT COUNT(*) FROM "sqlite_master" WHERE "type" = 'table' AND "rootpage" IS NOT NULL;
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://localhost:5276
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: E:\ЗКИ\kyrsach\GateService
+warn: Microsoft.AspNetCore.HttpsPolicy.HttpsRedirectionMiddleware[3]
+      Failed to determine the https port for redirect.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@id='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "p"."Id", "p"."Amount", "p"."AppointmentId", "p"."PaymentDate", "p"."ReceiptNumber", "p"."Status", "a"."Id", "a"."AppointmentDate", "a"."CreatedAt", "a"."ServiceId", "a"."Status", "a"."UserId", "u"."Id", "u"."CreatedAt", "u"."Email", "u"."FirstName", "u"."Password", "u"."Patronymic", "u"."Phone", "u"."Role", "s"."Id", "s"."Description", "s"."ImageUrl", "s"."Name", "s"."Price"
+      FROM "Payments" AS "p"
+      INNER JOIN "Appointments" AS "a" ON "p"."AppointmentId" = "a"."Id"
+      INNER JOIN "Users" AS "u" ON "a"."UserId" = "u"."Id"
+      INNER JOIN "Services" AS "s" ON "a"."ServiceId" = "s"."Id"
+      WHERE "p"."Id" = @id
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@id='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "p"."Id", "p"."Amount", "p"."AppointmentId", "p"."PaymentDate", "p"."ReceiptNumber", "p"."Status", "a"."Id", "a"."AppointmentDate", "a"."CreatedAt", "a"."ServiceId", "a"."Status", "a"."UserId", "u"."Id", "u"."CreatedAt", "u"."Email", "u"."FirstName", "u"."Password", "u"."Patronymic", "u"."Phone", "u"."Role", "s"."Id", "s"."Description", "s"."ImageUrl", "s"."Name", "s"."Price"
+      FROM "Payments" AS "p"
+      INNER JOIN "Appointments" AS "a" ON "p"."AppointmentId" = "a"."Id"
+      INNER JOIN "Users" AS "u" ON "a"."UserId" = "u"."Id"
+      INNER JOIN "Services" AS "s" ON "a"."ServiceId" = "s"."Id"
+      WHERE "p"."Id" = @id
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@id='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "p"."Id", "p"."Amount", "p"."AppointmentId", "p"."PaymentDate", "p"."ReceiptNumber", "p"."Status", "a"."Id", "a"."AppointmentDate", "a"."CreatedAt", "a"."ServiceId", "a"."Status", "a"."UserId", "u"."Id", "u"."CreatedAt", "u"."Email", "u"."FirstName", "u"."Password", "u"."Patronymic", "u"."Phone", "u"."Role", "s"."Id", "s"."Description", "s"."ImageUrl", "s"."Name", "s"."Price"
+      FROM "Payments" AS "p"
+      INNER JOIN "Appointments" AS "a" ON "p"."AppointmentId" = "a"."Id"
+      INNER JOIN "Users" AS "u" ON "a"."UserId" = "u"."Id"
+      INNER JOIN "Services" AS "s" ON "a"."ServiceId" = "s"."Id"
+      WHERE "p"."Id" = @id
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@id='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "p"."Id", "p"."Amount", "p"."AppointmentId", "p"."PaymentDate", "p"."ReceiptNumber", "p"."Status", "a"."Id", "a"."AppointmentDate", "a"."CreatedAt", "a"."ServiceId", "a"."Status", "a"."UserId", "u"."Id", "u"."CreatedAt", "u"."Email", "u"."FirstName", "u"."Password", "u"."Patronymic", "u"."Phone", "u"."Role", "s"."Id", "s"."Description", "s"."ImageUrl", "s"."Name", "s"."Price"
+      FROM "Payments" AS "p"
+      INNER JOIN "Appointments" AS "a" ON "p"."AppointmentId" = "a"."Id"
+      INNER JOIN "Users" AS "u" ON "a"."UserId" = "u"."Id"
+      INNER JOIN "Services" AS "s" ON "a"."ServiceId" = "s"."Id"
+      WHERE "p"."Id" = @id
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@id='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "p"."Id", "p"."Amount", "p"."AppointmentId", "p"."PaymentDate", "p"."ReceiptNumber", "p"."Status", "a"."Id", "a"."AppointmentDate", "a"."CreatedAt", "a"."ServiceId", "a"."Status", "a"."UserId", "u"."Id", "u"."CreatedAt", "u"."Email", "u"."FirstName", "u"."Password", "u"."Patronymic", "u"."Phone", "u"."Role", "s"."Id", "s"."Description", "s"."ImageUrl", "s"."Name", "s"."Price"
+      FROM "Payments" AS "p"
+      INNER JOIN "Appointments" AS "a" ON "p"."AppointmentId" = "a"."Id"
+      INNER JOIN "Users" AS "u" ON "a"."UserId" = "u"."Id"
+      INNER JOIN "Services" AS "s" ON "a"."ServiceId" = "s"."Id"
+      WHERE "p"."Id" = @id
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@id='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT "p"."Id", "p"."Amount", "p"."AppointmentId", "p"."PaymentDate", "p"."ReceiptNumber", "p"."Status", "a"."Id", "a"."AppointmentDate", "a"."CreatedAt", "a"."ServiceId", "a"."Status", "a"."UserId", "u"."Id", "u"."CreatedAt", "u"."Email", "u"."FirstName", "u"."Password", "u"."Patronymic", "u"."Phone", "u"."Role", "s"."Id", "s"."Description", "s"."ImageUrl", "s"."Name", "s"."Price"
+      FROM "Payments" AS "p"
+      INNER JOIN "Appointments" AS "a" ON "p"."AppointmentId" = "a"."Id"
+      INNER JOIN "Users" AS "u" ON "a"."UserId" = "u"."Id"
+      INNER JOIN "Services" AS "s" ON "a"."ServiceId" = "s"."Id"
+      WHERE "p"."Id" = @id
+      LIMIT 1
